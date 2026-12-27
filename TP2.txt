@@ -1,0 +1,524 @@
+SQL> SELECT * FROM MARQUES_ORD;
+
+MARQ_ORD_SIGLE  MARQ_ORD_LIBELLE                                                                                                                                                                        
+--------------- --------------------------------------------------                                                                                                                                      
+LEN             Lenovo                                                                                                                                                                                  
+DEL             Dell                                                                                                                                                                                    
+HP              Hewlett-Packard                                                                                                                                                                         
+ASU             Asus                                                                                                                                                                                    
+APL             Apple                                                                                                                                                                                   
+TOS             Toshiba                                                                                                                                                                                 
+ACR             Acer                                                                                                                                                                                    
+SAM             Samsung                                                                                                                                                                                 
+MSI             MSI                                                                                                                                                                                     
+HUA             Huawei                                                                                                                                                                                  
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM TYPES_ORD;
+
+TYPE_ORD_CODE   TYPE_ORD_LIBELLE                                                                                                                                                                        
+--------------- --------------------------------------------------                                                                                                                                      
+PORT            Ordinateur portable                                                                                                                                                                     
+BURE            Ordinateur de bureau                                                                                                                                                                    
+SERV            Serveur                                                                                                                                                                                 
+TABL            Tablette                                                                                                                                                                                
+STAT            Station de travail                                                                                                                                                                      
+WORK            Station de travail                                                                                                                                                                      
+ALLI            Tout-en-un                                                                                                                                                                              
+MINI            Mini PC                                                                                                                                                                                 
+HYBR            Hybride 2-en-1                                                                                                                                                                          
+NETW            Reseau                                                                                                                                                                                  
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM TYPES_DEF;
+
+TYPE_DEF_CODE   TYPE_DEF_LIBELLE                                                                                                                                                                        
+--------------- --------------------------------------------------                                                                                                                                      
+MAT             Defaillance materielle                                                                                                                                                                  
+LOG             Defaillance logicielle                                                                                                                                                                  
+RES             Probleme reseau                                                                                                                                                                         
+ALIM            Probleme alimentation                                                                                                                                                                   
+AFF             Probleme affichage                                                                                                                                                                      
+PERI            Peripherique                                                                                                                                                                            
+SECU            Securite et acces                                                                                                                                                                       
+BURE            Bureautique et logiciel                                                                                                                                                                 
+THER            Refroidissement et thermique                                                                                                                                                            
+STOC            Stockage et disque                                                                                                                                                                      
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM CLIENTS;
+
+   CLI_NUM CLI_NOM                                  CLI_PNOM                                 CLI_TEL              CLI_GPS                                                                               
+---------- ---------------------------------------- ---------------------------------------- -------------------- --------------------------------------------------                                    
+         1 Compaore                                 Awa                                      70112233             12.3714,-1.5197                                                                       
+         2 Ouedraogo                                Moussa                                   71223344             12.3686,-1.5275                                                                       
+         3 Kabore                                   Salimata                                 72334455             12.3750,-1.5120                                                                       
+         4 Traore                                   Ibrahim                                  73445566             12.3620,-1.5310                                                                       
+         5 Zongo                                    Fatima                                   74556677             12.3801,-1.5088                                                                       
+         6 Zongo                                    Aminata                                  70112233             12.3714,-1.5197                                                                       
+         7 Ouedraogo                                Issouf                                   76223344             12.3810,-1.5240                                                                       
+         8 Kabore                                   Fatimata                                 78334455             12.3650,-1.5310                                                                       
+         9 Sawadogo                                 Abdoul                                   71445566             12.3920,-1.5420                                                                       
+        10 Ilboudo                                  Mariam                                   75556677             12.3580,-1.5090                                                                       
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM AGENTS;
+
+AGT_MAT         AGT_NOM                                  AGT_PNOM                                 CLI_GPS                                                                                               
+--------------- ---------------------------------------- ---------------------------------------- --------------------------------------------------                                                    
+AGT01           Sawadogo                                  Karim                                   12.3710,-1.5200                                                                                       
+AGT02           Tapsoba                                  NadSge                                   12.3690,-1.5250                                                                                       
+AGT03           Ilboudo                                  Denis                                    12.3740,-1.5150                                                                                       
+AGT04           Kone                                     Mariam                                   12.3650,-1.5290                                                                                       
+AGT05           Sanou                                    Boubacar                                 12.3790,-1.5100                                                                                       
+AGT06           Traore                                   Boubacar                                 12.3714,-1.5197                                                                                       
+AGT07           Compaore                                 Salimata                                 12.3810,-1.5240                                                                                       
+AGT08           Bado                                     Yacouba                                  12.3650,-1.5310                                                                                       
+AGT09           Diallo                                   Aissata                                  12.3920,-1.5420                                                                                       
+AGT10           Sanou                                    Moussa                                   12.3580,-1.5090                                                                                       
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM ORDINATEURS;
+
+   ORD_NUM TYPE_ORD_CODE   MARQ_ORD_SIGLE  ORD_SERIE                      ORD_NUMSERIE                             ORD_RAM              ORD_UC                         ORD_DD                           
+---------- --------------- --------------- ------------------------------ ---------------------------------------- -------------------- ------------------------------ --------------------             
+       101 PORT            LEN             ThinkPad                       SN-LEN-001                               16Go                 Core i7                        512Go SSD                        
+       102 PORT            DEL             Latitude                       SN-DEL-002                               8Go                  Core i5                        256Go SSD                        
+       103 BURE            HP              ProDesk                        SN-HP-003                                16Go                 Core i5                        1To HDD                          
+       104 SERV            LEN             ThinkSystem                    SN-LEN-004                               32Go                 Xeon                           2To SSD                          
+       105 PORT            ASU             VivoBook                       SN-ASU-005                               8Go                  Ryzen 5                        512Go SSD                        
+       106 PORT            TOS             Dynabook                       SN-TOS-006                               8Go                  Core i5                        256Go SSD                        
+       107 BURE            ACR             Aspire                         SN-ACR-007                               16Go                 Core i7                        512Go SSD                        
+       108 TABL            SAM             GalaxyTab                      SN-SAM-008                               8Go                  OctaCore                       128Go SSD                        
+       109 WORK            MSI             Creator                        SN-MSI-009                               32Go                 Core i9                        1To SSD                          
+       110 ALLI            HUA             MateStat                       SN-HUA-010                               16Go                 Ryzen 7                        512Go SSD                        
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM RECEPTION;
+
+   CLI_NUM    ORD_NUM AGT_MAT         RECEP_DA RECEP_HEUR                                                                                                                                               
+---------- ---------- --------------- -------- ----------                                                                                                                                               
+         1        101 AGT01           10/11/26 08:30                                                                                                                                                    
+         2        102 AGT02           11/11/26 09:15                                                                                                                                                    
+         3        103 AGT03           12/11/26 10:00                                                                                                                                                    
+         4        104 AGT04           13/11/26 14:20                                                                                                                                                    
+         5        105 AGT05           14/11/26 16:05                                                                                                                                                    
+         6        106 AGT06           11/11/26 09:00                                                                                                                                                    
+         7        107 AGT07           12/11/26 10:15                                                                                                                                                    
+         8        108 AGT08           13/11/26 11:30                                                                                                                                                    
+         9        109 AGT09           14/11/26 14:00                                                                                                                                                    
+        10        110 AGT10           15/11/26 15:45                                                                                                                                                    
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM DEFAILLANCES;
+
+DEF_CODE           CLI_NUM AGT_MAT            ORD_NUM    DEF_NUM DEF_LIBELLE                                                                                          TYPE_DEF_CODE                     
+--------------- ---------- --------------- ---------- ---------- ---------------------------------------------------------------------------------------------------- ---------------                   
+DEF01                    1 AGT01                  101          1 Ecran noir au demarrage                                                                              AFF                               
+DEF02                    2 AGT02                  102          2 Batterie ne charge plus                                                                              MAT                               
+DEF03                    3 AGT03                  103          3 Systeme bloque au boot                                                                               LOG                               
+DEF04                    4 AGT04                  104          4 Carte reseau deconnectee                                                                             RES                               
+DEF05                    5 AGT05                  105          5 Bloc secteur defaillant                                                                              ALIM                              
+DEF06                    6 AGT06                  106          6 Port USB inactif                                                                                     PERI                              
+DEF07                    7 AGT07                  107          7 Mot de passe BIOS bloque                                                                             SECU                              
+DEF08                    8 AGT08                  108          8 Plantage suite orage                                                                                 BURE                              
+DEF09                    9 AGT09                  109          9 Surchauffe processeur                                                                                THER                              
+DEF10                   10 AGT10                  110         10 Secteurs defectueux SSD                                                                              STOC                              
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM QUALIFICATIONS;
+
+QUALIF_CODE     AGT_MAT         QUALI_LIB                                                    DATE_QUA                                                                                                   
+--------------- --------------- ------------------------------------------------------------ --------                                                                                                   
+Q01             AGT01           Maintenance materielle                                       15/03/25                                                                                                   
+Q02             AGT02           Administration reseau                                        20/05/25                                                                                                   
+Q03             AGT03           Diagnostic systeme                                           10/07/25                                                                                                   
+Q04             AGT04           Support serveur                                              05/09/25                                                                                                   
+Q05             AGT05           Depannage peripheriques                                      18/11/25                                                                                                   
+Q06             AGT06           Diagnostic peripheriques                                     01/02/25                                                                                                   
+Q07             AGT07           Securite systeme                                             25/03/25                                                                                                   
+Q08             AGT08           Recuperation donnees                                         14/05/25                                                                                                   
+Q09             AGT09           Gestion parc et audit                                        08/07/25                                                                                                   
+Q10             AGT10           Refroidissement et alim                                      19/09/25                                                                                                   
+
+10 lignes sélectionnées.
+
+SQL> SELECT 'MARQUES_ORD' AS table_name, COUNT(*) AS nb_lignes FROM MARQUES_ORDUNION ALLSELECT 'TYPES_ORD', COUNT(*) FROM TYPES_ORDUNION ALLSELECT 'TYPES_DEF', COUNT(*) FROM TYPES_DEFUNION ALLSELECT 'CLIENTS', COUNT(*) FROM CLIENTSUNION ALLSELECT 'AGENTS', COUNT(*) FROM AGENTSUNION ALLSELECT 'ORDINATEURS', COUNT(*) FROM ORDINATEURSUNION ALLSELECT 'RECEPTION', COUNT(*) FROM RECEPTIONUNION ALLSELECT 'DEFAILLANCES', COUNT(*) FROM DEFAILLANCESUNION ALLSELECT 'QUALIFICATIONS', COUNT(*) FROM QUALIFICATIONS;
+SELECT 'MARQUES_ORD' AS table_name, COUNT(*) AS nb_lignes FROM MARQUES_ORDUNION ALLSELECT 'TYPES_ORD', COUNT(*) FROM TYPES_ORDUNION ALLSELECT 'TYPES_DEF', COUNT(*) FROM TYPES_DEFUNION ALLSELECT 'CLIENTS', COUNT(*) FROM CLIENTSUNION ALLSELECT 'AGENTS', COUNT(*) FROM AGENTSUNION ALLSELECT 'ORDINATEURS', COUNT(*) FROM ORDINATEURSUNION ALLSELECT 'RECEPTION', COUNT(*) FROM RECEPTIONUNION ALLSELECT 'DEFAILLANCES', COUNT(*) FROM DEFAILLANCESUNION ALLSELECT 'QUALIFICATIONS', COUNT(*) FROM QUALIFICATIONS
+                                                                                          *
+ERREUR à la ligne 1 :
+ORA-00933: la commande SQL ne se termine pas correctement 
+
+
+SQL> SELECT 'MARQUES_ORD' AS table_name, COUNT(*) AS nb_lignes FROM MARQUES_ORD
+  2  UNION ALL
+  3  SELECT 'TYPES_ORD', COUNT(*) FROM TYPES_ORD
+  4  UNION ALL
+  5  SELECT 'TYPES_DEF', COUNT(*) FROM TYPES_DEF
+  6  UNION ALL
+  7  SELECT 'CLIENTS', COUNT(*) FROM CLIENTS
+  8  UNION ALL
+  9  SELECT 'AGENTS', COUNT(*) FROM AGENTS
+ 10  UNION ALL
+ 11  SELECT 'ORDINATEURS', COUNT(*) FROM ORDINATEURS
+ 12  UNION ALL
+ 13  SELECT 'RECEPTION', COUNT(*) FROM RECEPTION
+ 14  UNION ALL
+ 15  SELECT 'DEFAILLANCES', COUNT(*) FROM DEFAILLANCES
+ 16  UNION ALL
+ 17  SELECT 'QUALIFICATIONS', COUNT(*) FROM QUALIFICATIONS;
+
+TABLE_NAME      NB_LIGNES                                                                                                                                                                               
+-------------- ----------                                                                                                                                                                               
+MARQUES_ORD            10                                                                                                                                                                               
+TYPES_ORD              10                                                                                                                                                                               
+TYPES_DEF              10                                                                                                                                                                               
+CLIENTS                10                                                                                                                                                                               
+AGENTS                 10                                                                                                                                                                               
+ORDINATEURS            10                                                                                                                                                                               
+RECEPTION              10                                                                                                                                                                               
+DEFAILLANCES           10                                                                                                                                                                               
+QUALIFICATIONS         10                                                                                                                                                                               
+
+9 lignes sélectionnées.
+
+SQL> SELECT * FROM MARQUES_ORD;
+
+MARQ_ORD_SIGLE  MARQ_ORD_LIBELLE                                                                                                                                                                        
+--------------- --------------------------------------------------                                                                                                                                      
+LEN             Lenovo                                                                                                                                                                                  
+DEL             Dell                                                                                                                                                                                    
+HP              Hewlett-Packard                                                                                                                                                                         
+ASU             Asus                                                                                                                                                                                    
+APL             Apple                                                                                                                                                                                   
+TOS             Toshiba                                                                                                                                                                                 
+ACR             Acer                                                                                                                                                                                    
+SAM             Samsung                                                                                                                                                                                 
+MSI             MSI                                                                                                                                                                                     
+HUA             Huawei                                                                                                                                                                                  
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM TYPES_ORD;
+
+TYPE_ORD_CODE   TYPE_ORD_LIBELLE                                                                                                                                                                        
+--------------- --------------------------------------------------                                                                                                                                      
+PORT            Ordinateur portable                                                                                                                                                                     
+BURE            Ordinateur de bureau                                                                                                                                                                    
+SERV            Serveur                                                                                                                                                                                 
+TABL            Tablette                                                                                                                                                                                
+STAT            Station de travail                                                                                                                                                                      
+WORK            Station de travail                                                                                                                                                                      
+ALLI            Tout-en-un                                                                                                                                                                              
+MINI            Mini PC                                                                                                                                                                                 
+HYBR            Hybride 2-en-1                                                                                                                                                                          
+NETW            Reseau                                                                                                                                                                                  
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM TYPES_DEF;
+
+TYPE_DEF_CODE   TYPE_DEF_LIBELLE                                                                                                                                                                        
+--------------- --------------------------------------------------                                                                                                                                      
+MAT             Defaillance materielle                                                                                                                                                                  
+LOG             Defaillance logicielle                                                                                                                                                                  
+RES             Probleme reseau                                                                                                                                                                         
+ALIM            Probleme alimentation                                                                                                                                                                   
+AFF             Probleme affichage                                                                                                                                                                      
+PERI            Peripherique                                                                                                                                                                            
+SECU            Securite et acces                                                                                                                                                                       
+BURE            Bureautique et logiciel                                                                                                                                                                 
+THER            Refroidissement et thermique                                                                                                                                                            
+STOC            Stockage et disque                                                                                                                                                                      
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM CLIENTS;
+
+   CLI_NUM CLI_NOM                                  CLI_PNOM                                 CLI_TEL              CLI_GPS                                                                               
+---------- ---------------------------------------- ---------------------------------------- -------------------- --------------------------------------------------                                    
+         1 Compaore                                 Awa                                      70112233             12.3714,-1.5197                                                                       
+         2 Ouedraogo                                Moussa                                   71223344             12.3686,-1.5275                                                                       
+         3 Kabore                                   Salimata                                 72334455             12.3750,-1.5120                                                                       
+         4 Traore                                   Ibrahim                                  73445566             12.3620,-1.5310                                                                       
+         5 Zongo                                    Fatima                                   74556677             12.3801,-1.5088                                                                       
+         6 Zongo                                    Aminata                                  70112233             12.3714,-1.5197                                                                       
+         7 Ouedraogo                                Issouf                                   76223344             12.3810,-1.5240                                                                       
+         8 Kabore                                   Fatimata                                 78334455             12.3650,-1.5310                                                                       
+         9 Sawadogo                                 Abdoul                                   71445566             12.3920,-1.5420                                                                       
+        10 Ilboudo                                  Mariam                                   75556677             12.3580,-1.5090                                                                       
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM AGENTS;
+
+AGT_MAT         AGT_NOM                                  AGT_PNOM                                 CLI_GPS                                                                                               
+--------------- ---------------------------------------- ---------------------------------------- --------------------------------------------------                                                    
+AGT01           Sawadogo                                  Karim                                   12.3710,-1.5200                                                                                       
+AGT02           Tapsoba                                  NadSge                                   12.3690,-1.5250                                                                                       
+AGT03           Ilboudo                                  Denis                                    12.3740,-1.5150                                                                                       
+AGT04           Kone                                     Mariam                                   12.3650,-1.5290                                                                                       
+AGT05           Sanou                                    Boubacar                                 12.3790,-1.5100                                                                                       
+AGT06           Traore                                   Boubacar                                 12.3714,-1.5197                                                                                       
+AGT07           Compaore                                 Salimata                                 12.3810,-1.5240                                                                                       
+AGT08           Bado                                     Yacouba                                  12.3650,-1.5310                                                                                       
+AGT09           Diallo                                   Aissata                                  12.3920,-1.5420                                                                                       
+AGT10           Sanou                                    Moussa                                   12.3580,-1.5090                                                                                       
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM ORDINATEURS;
+
+   ORD_NUM TYPE_ORD_CODE   MARQ_ORD_SIGLE  ORD_SERIE                      ORD_NUMSERIE                             ORD_RAM              ORD_UC                         ORD_DD                           
+---------- --------------- --------------- ------------------------------ ---------------------------------------- -------------------- ------------------------------ --------------------             
+       101 PORT            LEN             ThinkPad                       SN-LEN-001                               16Go                 Core i7                        512Go SSD                        
+       102 PORT            DEL             Latitude                       SN-DEL-002                               8Go                  Core i5                        256Go SSD                        
+       103 BURE            HP              ProDesk                        SN-HP-003                                16Go                 Core i5                        1To HDD                          
+       104 SERV            LEN             ThinkSystem                    SN-LEN-004                               32Go                 Xeon                           2To SSD                          
+       105 PORT            ASU             VivoBook                       SN-ASU-005                               8Go                  Ryzen 5                        512Go SSD                        
+       106 PORT            TOS             Dynabook                       SN-TOS-006                               8Go                  Core i5                        256Go SSD                        
+       107 BURE            ACR             Aspire                         SN-ACR-007                               16Go                 Core i7                        512Go SSD                        
+       108 TABL            SAM             GalaxyTab                      SN-SAM-008                               8Go                  OctaCore                       128Go SSD                        
+       109 WORK            MSI             Creator                        SN-MSI-009                               32Go                 Core i9                        1To SSD                          
+       110 ALLI            HUA             MateStat                       SN-HUA-010                               16Go                 Ryzen 7                        512Go SSD                        
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM RECEPTION;
+
+   CLI_NUM    ORD_NUM AGT_MAT         RECEP_DA RECEP_HEUR                                                                                                                                               
+---------- ---------- --------------- -------- ----------                                                                                                                                               
+         1        101 AGT01           10/11/26 08:30                                                                                                                                                    
+         2        102 AGT02           11/11/26 09:15                                                                                                                                                    
+         3        103 AGT03           12/11/26 10:00                                                                                                                                                    
+         4        104 AGT04           13/11/26 14:20                                                                                                                                                    
+         5        105 AGT05           14/11/26 16:05                                                                                                                                                    
+         6        106 AGT06           11/11/26 09:00                                                                                                                                                    
+         7        107 AGT07           12/11/26 10:15                                                                                                                                                    
+         8        108 AGT08           13/11/26 11:30                                                                                                                                                    
+         9        109 AGT09           14/11/26 14:00                                                                                                                                                    
+        10        110 AGT10           15/11/26 15:45                                                                                                                                                    
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM DEFAILLANCES;
+
+DEF_CODE           CLI_NUM AGT_MAT            ORD_NUM    DEF_NUM DEF_LIBELLE                                                                                          TYPE_DEF_CODE                     
+--------------- ---------- --------------- ---------- ---------- ---------------------------------------------------------------------------------------------------- ---------------                   
+DEF01                    1 AGT01                  101          1 Ecran noir au demarrage                                                                              AFF                               
+DEF02                    2 AGT02                  102          2 Batterie ne charge plus                                                                              MAT                               
+DEF03                    3 AGT03                  103          3 Systeme bloque au boot                                                                               LOG                               
+DEF04                    4 AGT04                  104          4 Carte reseau deconnectee                                                                             RES                               
+DEF05                    5 AGT05                  105          5 Bloc secteur defaillant                                                                              ALIM                              
+DEF06                    6 AGT06                  106          6 Port USB inactif                                                                                     PERI                              
+DEF07                    7 AGT07                  107          7 Mot de passe BIOS bloque                                                                             SECU                              
+DEF08                    8 AGT08                  108          8 Plantage suite orage                                                                                 BURE                              
+DEF09                    9 AGT09                  109          9 Surchauffe processeur                                                                                THER                              
+DEF10                   10 AGT10                  110         10 Secteurs defectueux SSD                                                                              STOC                              
+
+10 lignes sélectionnées.
+
+SQL> SELECT * FROM QUALIFICATIONS;
+
+QUALIF_CODE     AGT_MAT         QUALI_LIB                                                    DATE_QUA                                                                                                   
+--------------- --------------- ------------------------------------------------------------ --------                                                                                                   
+Q01             AGT01           Maintenance materielle                                       15/03/25                                                                                                   
+Q02             AGT02           Administration reseau                                        20/05/25                                                                                                   
+Q03             AGT03           Diagnostic systeme                                           10/07/25                                                                                                   
+Q04             AGT04           Support serveur                                              05/09/25                                                                                                   
+Q05             AGT05           Depannage peripheriques                                      18/11/25                                                                                                   
+Q06             AGT06           Diagnostic peripheriques                                     01/02/25                                                                                                   
+Q07             AGT07           Securite systeme                                             25/03/25                                                                                                   
+Q08             AGT08           Recuperation donnees                                         14/05/25                                                                                                   
+Q09             AGT09           Gestion parc et audit                                        08/07/25                                                                                                   
+Q10             AGT10           Refroidissement et alim                                      19/09/25                                                                                                   
+
+10 lignes sélectionnées.
+
+SQL> DESC MARQUES_ORD;
+ Nom                                                                                                               NULL ?   Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ MARQ_ORD_SIGLE                                                                                                    NOT NULL VARCHAR2(15)
+ MARQ_ORD_LIBELLE                                                                                                           VARCHAR2(50)
+
+SQL> SELECT * FROM MARQUES_ORD WHERE ROWNUM = 1;
+
+MARQ_ORD_SIGLE  MARQ_ORD_LIBELLE                                                                                                                                                                        
+--------------- --------------------------------------------------                                                                                                                                      
+LEN             Lenovo                                                                                                                                                                                  
+
+SQL> 
+SQL> DESC TYPES_ORD;
+ Nom                                                                                                               NULL ?   Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ TYPE_ORD_CODE                                                                                                     NOT NULL VARCHAR2(15)
+ TYPE_ORD_LIBELLE                                                                                                           VARCHAR2(50)
+
+SQL> SELECT * FROM TYPES_ORD WHERE ROWNUM = 1;
+
+TYPE_ORD_CODE   TYPE_ORD_LIBELLE                                                                                                                                                                        
+--------------- --------------------------------------------------                                                                                                                                      
+PORT            Ordinateur portable                                                                                                                                                                     
+
+SQL> 
+SQL> DESC TYPES_DEF;
+ Nom                                                                                                               NULL ?   Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ TYPE_DEF_CODE                                                                                                     NOT NULL VARCHAR2(15)
+ TYPE_DEF_LIBELLE                                                                                                           VARCHAR2(50)
+
+SQL> SELECT * FROM TYPES_DEF WHERE ROWNUM = 1;
+
+TYPE_DEF_CODE   TYPE_DEF_LIBELLE                                                                                                                                                                        
+--------------- --------------------------------------------------                                                                                                                                      
+MAT             Defaillance materielle                                                                                                                                                                  
+
+SQL> 
+SQL> DESC CLIENTS;
+ Nom                                                                                                               NULL ?   Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ CLI_NUM                                                                                                           NOT NULL NUMBER(6)
+ CLI_NOM                                                                                                                    VARCHAR2(40)
+ CLI_PNOM                                                                                                                   VARCHAR2(40)
+ CLI_TEL                                                                                                                    VARCHAR2(20)
+ CLI_GPS                                                                                                                    VARCHAR2(50)
+
+SQL> SELECT * FROM CLIENTS WHERE ROWNUM = 1;
+
+   CLI_NUM CLI_NOM                                  CLI_PNOM                                 CLI_TEL              CLI_GPS                                                                               
+---------- ---------------------------------------- ---------------------------------------- -------------------- --------------------------------------------------                                    
+         1 Compaore                                 Awa                                      70112233             12.3714,-1.5197                                                                       
+
+SQL> 
+SQL> DESC AGENTS;
+ Nom                                                                                                               NULL ?   Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ AGT_MAT                                                                                                           NOT NULL VARCHAR2(15)
+ AGT_NOM                                                                                                                    VARCHAR2(40)
+ AGT_PNOM                                                                                                                   VARCHAR2(40)
+ CLI_GPS                                                                                                                    VARCHAR2(50)
+
+SQL> SELECT * FROM AGENTS WHERE ROWNUM = 1;
+
+AGT_MAT         AGT_NOM                                  AGT_PNOM                                 CLI_GPS                                                                                               
+--------------- ---------------------------------------- ---------------------------------------- --------------------------------------------------                                                    
+AGT01           Sawadogo                                  Karim                                   12.3710,-1.5200                                                                                       
+
+SQL> 
+SQL> DESC ORDINATEURS;
+ Nom                                                                                                               NULL ?   Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ ORD_NUM                                                                                                           NOT NULL NUMBER(6)
+ TYPE_ORD_CODE                                                                                                              VARCHAR2(15)
+ MARQ_ORD_SIGLE                                                                                                             VARCHAR2(15)
+ ORD_SERIE                                                                                                                  VARCHAR2(30)
+ ORD_NUMSERIE                                                                                                               VARCHAR2(40)
+ ORD_RAM                                                                                                                    VARCHAR2(20)
+ ORD_UC                                                                                                                     VARCHAR2(30)
+ ORD_DD                                                                                                                     VARCHAR2(20)
+
+SQL> SELECT * FROM ORDINATEURS WHERE ROWNUM = 1;
+
+   ORD_NUM TYPE_ORD_CODE   MARQ_ORD_SIGLE  ORD_SERIE                      ORD_NUMSERIE                             ORD_RAM              ORD_UC                         ORD_DD                           
+---------- --------------- --------------- ------------------------------ ---------------------------------------- -------------------- ------------------------------ --------------------             
+       101 PORT            LEN             ThinkPad                       SN-LEN-001                               16Go                 Core i7                        512Go SSD                        
+
+SQL> 
+SQL> DESC RECEPTION;
+ Nom                                                                                                               NULL ?   Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ CLI_NUM                                                                                                           NOT NULL NUMBER(6)
+ ORD_NUM                                                                                                           NOT NULL NUMBER(6)
+ AGT_MAT                                                                                                           NOT NULL VARCHAR2(15)
+ RECEP_DATE                                                                                                                 DATE
+ RECEP_HEURE                                                                                                                VARCHAR2(10)
+
+SQL> SELECT * FROM RECEPTION WHERE ROWNUM = 1;
+
+   CLI_NUM    ORD_NUM AGT_MAT         RECEP_DA RECEP_HEUR                                                                                                                                               
+---------- ---------- --------------- -------- ----------                                                                                                                                               
+         1        101 AGT01           10/11/26 08:30                                                                                                                                                    
+
+SQL> 
+SQL> DESC DEFAILLANCES;
+ Nom                                                                                                               NULL ?   Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ DEF_CODE                                                                                                          NOT NULL VARCHAR2(15)
+ CLI_NUM                                                                                                                    NUMBER(6)
+ AGT_MAT                                                                                                                    VARCHAR2(15)
+ ORD_NUM                                                                                                                    NUMBER(6)
+ DEF_NUM                                                                                                                    NUMBER(6)
+ DEF_LIBELLE                                                                                                                VARCHAR2(100)
+ TYPE_DEF_CODE                                                                                                              VARCHAR2(15)
+
+SQL> SELECT * FROM DEFAILLANCES WHERE ROWNUM = 1;
+
+DEF_CODE           CLI_NUM AGT_MAT            ORD_NUM    DEF_NUM DEF_LIBELLE                                                                                          TYPE_DEF_CODE                     
+--------------- ---------- --------------- ---------- ---------- ---------------------------------------------------------------------------------------------------- ---------------                   
+DEF01                    1 AGT01                  101          1 Ecran noir au demarrage                                                                              AFF                               
+
+SQL> 
+SQL> DESC QUALIFICATIONS;
+ Nom                                                                                                               NULL ?   Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ QUALIF_CODE                                                                                                       NOT NULL VARCHAR2(15)
+ AGT_MAT                                                                                                                    VARCHAR2(15)
+ QUALI_LIB                                                                                                                  VARCHAR2(60)
+ DATE_QUAL                                                                                                                  DATE
+
+SQL> SELECT * FROM QUALIFICATIONS WHERE ROWNUM = 1;
+
+QUALIF_CODE     AGT_MAT         QUALI_LIB                                                    DATE_QUA                                                                                                   
+--------------- --------------- ------------------------------------------------------------ --------                                                                                                   
+Q01             AGT01           Maintenance materielle                                       15/03/25                                                                                                   
+
+SQL> SELECT 'MARQUES_ORD' AS table_name, COUNT(*) AS nb_lignes FROM MARQUES_ORD
+  2  UNION ALL
+  3  SELECT 'TYPES_ORD', COUNT(*) FROM TYPES_ORD
+  4  UNION ALL
+  5  SELECT 'TYPES_DEF', COUNT(*) FROM TYPES_DEF
+  6  UNION ALL
+  7  SELECT 'CLIENTS', COUNT(*) FROM CLIENTS
+  8  UNION ALL
+  9  SELECT 'AGENTS', COUNT(*) FROM AGENTS
+ 10  UNION ALL
+ 11  SELECT 'ORDINATEURS', COUNT(*) FROM ORDINATEURS
+ 12  UNION ALL
+ 13  SELECT 'RECEPTION', COUNT(*) FROM RECEPTION
+ 14  UNION ALL
+ 15  SELECT 'DEFAILLANCES', COUNT(*) FROM DEFAILLANCES
+ 16  UNION ALL
+ 17  SELECT 'QUALIFICATIONS', COUNT(*) FROM QUALIFICATIONS;
+
+TABLE_NAME      NB_LIGNES                                                                                                                                                                               
+-------------- ----------                                                                                                                                                                               
+MARQUES_ORD            10                                                                                                                                                                               
+TYPES_ORD              10                                                                                                                                                                               
+TYPES_DEF              10                                                                                                                                                                               
+CLIENTS                10                                                                                                                                                                               
+AGENTS                 10                                                                                                                                                                               
+ORDINATEURS            10                                                                                                                                                                               
+RECEPTION              10                                                                                                                                                                               
+DEFAILLANCES           10                                                                                                                                                                               
+QUALIFICATIONS         10                                                                                                                                                                               
+
+9 lignes sélectionnées.
+
+SQL> SPOOL OFF
+SQL> CONNECT / AS SYSDBA
+Connecté.
+SQL> SELECT instance_name, status FROM v$instance;
+
+INSTANCE_NAME    STATUS                                                         
+---------------- ------------                                                   
+bddevoir         OPEN                                                           
+
+SQL> EXIT
